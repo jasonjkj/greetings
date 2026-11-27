@@ -51,6 +51,13 @@ def test_ai_hot_pool_lines(monkeypatch, tmp_path):
     assert ai_hot.pool_lines(ctx) == ["AI|AI 大事"]
 
 
+def test_ai_hot_markdown_fallback(monkeypatch, tmp_path):
+    md = "1. [AI 大事件](https://example.com/a)\n2. [模型发布](https://example.com/b)\n"
+    monkeypatch.setattr(net, "http_get", lambda *a, **k: md)
+    ctx = _ctx(home=tmp_path)
+    assert ai_hot.pool_lines(ctx) == ["AI|AI 大事件", "AI|模型发布"]
+
+
 def test_history_pool_lines(monkeypatch, tmp_path):
     import json
     payload = {"code": 200, "data": ["事件一", "事件二", "事件三", "事件四"]}

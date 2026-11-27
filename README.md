@@ -27,7 +27,7 @@ pip install -e ".[lunar,dev]"     # 附带可选 lunar-python
 按 git tag 锁定版本（不发 PyPI）：
 
 ```bash
-pip install "greetings @ git+https://github.com/jasonjkj/greetings.git@v0.1.1"
+pip install "greetings @ git+https://github.com/jasonjkj/greetings.git@v0.1.2"
 ```
 
 要求 Python >= 3.10，纯 stdlib，**无运行时依赖**；可选依赖仅 `lunar-python`（黄历）、
