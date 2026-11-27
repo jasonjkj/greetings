@@ -1,0 +1,1 @@
+"""内置原子 handler。每个 handler 符合协议：接收 ctx → {"title","content","tail"} 或 None。"""

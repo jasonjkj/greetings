@@ -1,0 +1,27 @@
+{
+  "morning": {
+    "greeting": [
+      "醒了？",
+      "早啊，{nick}。",
+      "起了没？"
+    ],
+    "closing": [
+      "早饭吃了没，别空腹刷手机。",
+      "今天也别太累。"
+    ],
+    "block_labels": {
+      "todo": "待办",
+      "weather": "天气",
+      "lunar": "黄历"
+    }
+  },
+  "evening_todo": {
+    "header": "睡前对账：还有 {n} 条待办没着落——"
+  },
+  "health_check": {
+    "fail_header": "问候体检（{n} 处异常）：",
+    "fail_row": "・{name}：挂了（{at} 起）",
+    "recovered": "问候体检：{names} 已恢复",
+    "crash": "问候体检：脚本异常 {err}"
+  }
+}

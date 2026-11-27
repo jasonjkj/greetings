@@ -1,0 +1,40 @@
+[
+  {
+    "id": "greeting_pool",
+    "group": ["日常"],
+    "weight": 1.0,
+    "window": ["06:00", "23:00"],
+    "handler": "greetings.builtins.greeting_pool:build",
+    "polish": true,
+    "enabled": true
+  },
+  {
+    "id": "info_pack",
+    "group": ["日常"],
+    "weight": 1.0,
+    "schedule": "09:00",
+    "handler": "greetings.builtins.info_pack:build",
+    "polish": false,
+    "enabled": true
+  },
+  {
+    "id": "souljournal",
+    "group": ["日常"],
+    "weight": 1.0,
+    "window": ["21:00", "22:59"],
+    "handler": "greetings.builtins.souljournal:goodnight",
+    "polish": false,
+    "enabled": true
+  },
+  {
+    "id": "category_deliver",
+    "group": ["日常"],
+    "handler": "greetings.builtins.category_deliver:build",
+    "category": "冷知识",
+    "polish": true,
+    "enabled": false
+  },
+  {"id":"morning","group":["日常"],"weight":1.0,"handler":"greetings.builtins.morning:build","polish":false,"enabled":true},
+  {"id":"evening_todo","group":["日常"],"weight":1.0,"handler":"greetings.builtins.evening_todo:build","polish":false,"enabled":true},
+  {"id":"health_check","group":["日常"],"weight":1.0,"handler":"greetings.builtins.health_check:build","polish":false,"enabled":true}
+]

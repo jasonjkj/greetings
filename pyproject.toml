@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greetings"
+version = "0.1.1"
+description = "通用定时投递引擎（容器）：注册表 + 原子协议 + 池子 DSL + 渲染管线"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+lunar = ["lunar-python>=1.0.0"]
+
+[project.scripts]
+greetings = "greetings.engine:main"
+
+[tool.setuptools]
+packages = ["greetings", "greetings.builtins", "greetings.providers"]
+
+[tool.setuptools.package-data]
+greetings = ["data/*.json", "data/*.yaml", "data/*.min.json"]

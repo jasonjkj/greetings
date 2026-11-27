@@ -1,0 +1,206 @@
+{
+  "time_slots": {
+    "白天": {
+      "start": 6,
+      "end": 18
+    },
+    "晚上": {
+      "start": 18,
+      "end": 23
+    },
+    "静默": {
+      "start": 23,
+      "end": 6
+    }
+  },
+  "categories": {
+    "天气": {
+      "fixed": true,
+      "weight": 1.0,
+      "slots": [
+        "白天"
+      ]
+    },
+    "热搜": {
+      "fixed": true,
+      "weight": 1.0,
+      "slots": [
+        "白天"
+      ]
+    },
+    "AI": {
+      "fixed": true,
+      "weight": 1.0,
+      "slots": [
+        "白天"
+      ]
+    },
+    "黄历": {
+      "fixed": true,
+      "weight": 1.0,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "节日": {
+      "weight": 1.0,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "扮演": {
+      "weight": 0.15,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "星座": {
+      "weight": 1.0,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "故事": {
+      "weight": 1.0,
+      "slots": [
+        "晚上"
+      ]
+    },
+    "养生": {
+      "weight": 1.0,
+      "slots": [
+        "晚上"
+      ]
+    },
+    "盼头": {
+      "weight": 1.0,
+      "slots": [
+        "晚上"
+      ]
+    },
+    "温柔": {
+      "weight": 1.0,
+      "slots": [
+        "晚上"
+      ]
+    },
+    "生图": {
+      "weight": 0.15,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "冷知识": {
+      "weight": 0.15,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "历史": {
+      "weight": 0.15,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    },
+    "提问": {
+      "weight": 0.15,
+      "slots": [
+        "白天",
+        "晚上"
+      ]
+    }
+  },
+  "sources": {
+    "baidu_hot": {
+      "enabled": true,
+      "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+      "note": "百度实时热搜 API，无需 key，纯 HTTP 不依赖模型",
+      "limit": 6
+    },
+    "aihot": {
+      "enabled": true,
+      "url": "https://aihot.virxact.com/api/public/items?mode=selected&take=10",
+      "note": "AI HOT 官方公开接口（死接口 aihot.co 已废弃 2026-08-31），take=10 抓十条供列表输出，含 title+summary",
+      "limit": 5
+    },
+    "weather": {
+      "enabled": true,
+      "lat": 39.8585,
+      "lon": 116.287,
+      "note": "open-meteo 默认坐标（示例，可按需改成你的城市）"
+    },
+    "lunar": {
+      "enabled": true,
+      "note": "lunar-python 本地计算黄历/星座/节日，零 API"
+    },
+    "history": {
+      "enabled": true,
+      "url": "https://v2.xxapi.cn/api/history",
+      "note": "历史上的今天"
+    },
+    "trivia": {
+      "enabled": true,
+      "fact_url": "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en",
+      "trans_url": "https://api.mymemory.translated.net/get",
+      "note": "英文冷知识+翻译"
+    }
+  },
+  "activity_guard": {
+    "enabled": true,
+    "idle_seconds": 600,
+    "note": "主动问候的活跃检测：用户最近 idle_seconds 秒内活跃则跳过问候，不打断对话（活跃判定由宿主经 slots.should_send 注入）。晚安时段(21-23)不生效。"
+  },
+  "info_pack": {
+    "enabled": true,
+    "hour": 9,
+    "hot_limit": 5,
+    "ai_limit": 5,
+    "note": "常驻四件套：9:00 信息包 = 热搜 hot_limit 条 + AI ai_limit 条，完整原文不过润色，三段式（开场→信息→收尾）。"
+  },
+  "delivery": {
+    "health_check": {
+      "at": "07:05"
+    },
+    "morning": {
+      "at": "08:30"
+    },
+    "info_pack": {
+      "hour": 9
+    },
+    "greetings": {
+      "hours": [
+        11,
+        14,
+        17,
+        20
+      ]
+    },
+    "evening_todo": {
+      "at": "22:00"
+    },
+    "souljournal": {
+      "at": "22:30"
+    }
+  },
+  "chances": {
+    "pool_send": 0.5,
+    "invite": 0.1,
+    "mood_tail": 0.2,
+    "poem_tail": 0.2,
+    "morning_image": 0.15
+  },
+  "counts": {
+    "info_hot": 5,
+    "info_ai": 5,
+    "souljournal_min": 2,
+    "souljournal_max": 3,
+    "morning_dedup_days": 3
+  }
+}
