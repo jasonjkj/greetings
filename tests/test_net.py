@@ -1,3 +1,5 @@
+import gzip
+
 from greetings import net
 
 
@@ -48,6 +50,35 @@ def test_http_get_exception_returns_none(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", _boom)
     assert net.http_get("https://x") is None
+
+
+def test_http_get_gzip_requested_and_decoded(monkeypatch):
+    """上游（AIHOT）只发压缩内容：必须声明 gzip 并解压响应。"""
+    seen = {}
+
+    class _R:
+        headers = {"Content-Encoding": "gzip"}
+
+        def read(self):
+            return gzip.compress("北京".encode("utf-8"))
+
+        def __exit__(self, *a):
+            return False
+
+        def __enter__(self):
+            return self
+
+        @property
+        def status(self):
+            return 200
+
+    def _open(req, timeout):
+        seen["accept_encoding"] = req.get_header("Accept-encoding")
+        return _R()
+
+    monkeypatch.setattr("urllib.request.urlopen", _open)
+    assert net.http_get("https://x") == "北京"
+    assert seen["accept_encoding"] == "gzip"
 
 
 def test_http_get_retries(monkeypatch):
